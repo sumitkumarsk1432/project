@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voter Profile | SecureVote</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            display: flex;
+            min-height: 100vh;
+        }
+
+       
+        .container {
+            display: flex;
+            width: 100%;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            color: #0f172a;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+    
+        .profile-left {
+            text-align: center;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            background-color: #38bdf8;
+            color: white;
+            font-size: 48px;
+            font-weight: bold;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            border: 4px solid #e2e8f0;
+        }
+
+        .voter-name {
+            font-size: 22px;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 5px;
+        }
+
+        .voter-id {
+            font-size: 14px;
+            color: #64748b;
+            background: #f1f5f9;
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .badge {
+            background-color: #22c55e;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+      
+        .info-group {
+            margin-bottom: 20px;
+        }
+
+        .info-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #64748b;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .info-group p {
+            font-size: 16px;
+            color: #1e293b;
+            padding: 10px 14px;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+
+        
+        .voting-status-section {
+            margin-top: 30px;
+        }
+
+        .voting-status-section h3 {
+            font-size: 20px;
+            color: #0f172a;
+            margin-bottom: 15px;
+        }
+
+        .status-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .status-table th, .status-table td {
+            padding: 14px 20px;
+            text-align: left;
+        }
+
+        .status-table th {
+            background-color: #f1f5f9;
+            color: #475569;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .status-table td {
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 15px;
+        }
+
+     
+        .tag {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .tag.voted {
+            background-color: #dcfce7;
+            color: #15803d;
+        }
+        .tag.pending {
+            background-color: #fef9c3;
+            color: #a16207;
+        }
+
+        .action-btn {
+            background-color: #3b82f6;
+            color: white;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .action-btn:hover {
+            background-color: #2563eb;
+        }
+
+        @media (max-width: 900px) {
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                flex-direction: column;
+            }
+            
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+       
+        <div class="main-content">
+            <div class="header">
+                <h1>Voter Profile</h1>
+            </div>
+
+            <div class="profile-grid">
+                <div class="card profile-left">
+                    <div class="avatar">sk</div>
+                    <h2 class="voter-name">sumit kumar</h2>
+                    <span class="voter-id">ID: #V-982314A</span>
+                    <div>
+                        <span class="badge">✓ Verified Voter</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="info-group">
+                            <label>Full Name</label>
+                            <p>sumit kumar</p>
+                        </div>
+                        <div class="info-group">
+                            <label>Date of Birth</label>
+                            <p>aprail 30, 2003</p>
+                        </div>
+                    </div>
+
+                    <div class="info-group">
+                        <label>Email Address</label>
+                        <p>sumitkumargmail.com</p>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="info-group">
+                            <label>Registered Constituency</label>
+                            <p>District 4 - indore</p>
+                        </div>
+                        <div class="info-group">
+                            <label>National ID / SSN</label>
+                            <p>7777-6789</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="voting-status-section">
+                <h3>Current & Upcoming Elections</h3>
+                <table class="status-table">
+                    <thead>
+                        <tr>
+                            <th>Election </th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2026 Election</td>
+                            <td> 2026</td>
+                            <td><span class="tag pending">Not Voted</span></td>
+                            <td><button class="action-btn">Cast Vote</button></td>
+                        </tr>
+                        <tr>
+                            <td>indore</td>
+                            <td>May 12, 2026</td>
+                            <td><span class="tag voted">Voted</span></td>
+                            <td><button class="action-btn" style="background: #94a3b8; cursor: not-allowed;" disabled>Closed</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
